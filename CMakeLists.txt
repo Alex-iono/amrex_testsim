@@ -2,7 +2,7 @@
 # https://cmake.org/cmake/help/latest/guide/tutorial/Getting%20Started%20with%20CMake.html
 
 # standard preamble -----------------------------------------------
-cmake_minimum_required(VERSION 3.14)
+cmake_minimum_required(VERSION 3.15)
 
 project(
     Manosim
@@ -22,8 +22,12 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 #FetchContent_MakeAvailable(googletest)
 # -----------------------------------------------------------------
 
-# adding sourcefiles ----------------------------------------------
-add_subdirectory(source)
+# including external libraries ---------------------------------------
+add_subdirectory(include)
+
+# adding sourcefiles as static library ----------------------------
+add_subdirectory(src)
+
 # adding executables ----------------------------------------------
 add_executable(Main)
 target_sources(Main
@@ -31,10 +35,13 @@ target_sources(Main
         main.cpp
 )
 
-# linking together -------------------------------------------------
+# linking with libraries ------------------------------------------
 target_link_libraries(Main
     PRIVATE
         Lib
+        # external
+        Eigen3::Eigen
+        #gmsh::api::gmsh.h
 )
 #target_include_directories(main PUBLIC "${PROJECT_BINARY_DIR}")
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)

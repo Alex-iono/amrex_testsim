@@ -1,16 +1,24 @@
-#include "source/simple_lib.h"
 #include <iostream>
+#include <Eigen/Dense>
+#include "src/simple_lib.h"
 
 int main(int argc, char* argv[]){
     int a = 5;
     int b = 2;
 
+    // using self written static lib
     int res = add(a, b);
+
+    // using fetched external lib
+    Eigen::MatrixXd mat(2,2);
+    mat(0,0) = 1;
+
 
     // classic hello world
     std::cout << "Hello";
     std::cout << "World \n";
-    std::cout << res;
+    std::cout << res << "\n";
+    std::cout << mat << "\n";
 
     return 0;
 }
