@@ -1,4 +1,7 @@
-# standard --------------------------------------------------------
+# This is a minimal CMake build descritpion. Further information at:
+# https://cmake.org/cmake/help/latest/guide/tutorial/Getting%20Started%20with%20CMake.html
+
+# standard preamble -----------------------------------------------
 cmake_minimum_required(VERSION 3.14)
 
 project(
@@ -9,7 +12,6 @@ project(
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
-# -----------------------------------------------------------------
 
 # tests -----------------------------------------------------------
 #include(FetchContent)
@@ -20,7 +22,19 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 #FetchContent_MakeAvailable(googletest)
 # -----------------------------------------------------------------
 
-add_executable(main main.cpp)
-#target_link_libraries(main PUBLIC main)
-target_include_directories(main PUBLIC "${PROJECT_BINARY_DIR}")
+# adding sourcefiles ----------------------------------------------
+add_subdirectory(source)
+# adding executables ----------------------------------------------
+add_executable(Main)
+target_sources(Main
+    PRIVATE
+        main.cpp
+)
+
+# linking together -------------------------------------------------
+target_link_libraries(Main
+    PRIVATE
+        Lib
+)
+#target_include_directories(main PUBLIC "${PROJECT_BINARY_DIR}")
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
