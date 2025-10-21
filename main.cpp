@@ -2,12 +2,15 @@
 #include <Eigen/Dense>
 #include "src/simple_lib.h"
 
+/**
+This is a doxygen comment block!
+*/
 int main(int argc, char* argv[]){
     int a = 5;
     int b = 2;
 
     // using self written static lib
-    int res = add(a, b);
+    int res = add(a, b); /**< detailed member documentation */
 
     // using fetched external lib
     Eigen::MatrixXd mat(2,2);
