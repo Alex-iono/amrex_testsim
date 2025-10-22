@@ -9,11 +9,17 @@ It uses `Cmake`in combination with the `gcc` compiler. Clone the repository with
 git clone ...
 ```
 
-## Doxgen documentation
+## [Doxgen documentation](https://algl.pages.mpcdf.de/cpp-snippets/)
 
-When you have access to this repository, you should also be able to access the automatically build and deployed `Doxygen` documentation of this project under:
+This repository uses a gitlab CICD pipeline in combination with doxygen and GitlabPages in order to automatically host a [Code Documentation Website](https://algl.pages.mpcdf.de/cpp-snippets/) .When you have access to this repository, you should also be able to access this page.
 
-https://algl.pages.mpcdf.de/cpp-snippets/
+The very same documentation can be locally build when in the top level directory using:
+
+```
+doxygen docs/Doxyfile
+```
+
+Which should result in the generation of a `latex` and `html` version of the documentation in respective folders within the `docs` folder.
 
 ## Prerequisits
 
