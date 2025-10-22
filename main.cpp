@@ -2,10 +2,14 @@
 #include <Eigen/Dense>
 #include "src/simple_lib.h"
 
-/**
-This is a doxygen comment block!
-*/
+/*
+ * Javadoc style docstring for main
+ */
 int main(int argc, char* argv[]){
+    /*
+        Should also work like this
+    */
+
     int a = 5;
     int b = 2;
 

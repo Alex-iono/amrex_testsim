@@ -1,6 +1,8 @@
 #include "simple_lib.h"
 
-// function implementation
+/*
+ * Yet another cool function docstring
+ */
 int add(int a, int b)
 {
     return a + b;
