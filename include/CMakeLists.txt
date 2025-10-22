@@ -1,34 +1,34 @@
 # Extends top level CMakeLists
-cmake_minimum_required(VERSION 3.15)
 
+# Fetch external sources -----------------------------------
 include(FetchContent)
-# Fetch external libraries -----------------------------------
 
 # Eigen https://eigen.tuxfamily.org/index.php?title=Main_Page
+set(EIGEN_VERSION 5.0.0)
 FetchContent_Declare(
     Eigen
-    GIT_REPOSITORY https://gitlab.com/libeigen/eigen.git
-    GIT_TAG master
+    GIT_REPOSITORY https://gitlab.com/libeigen/eigen
+    GIT_TAG ${EIGEN_VERSION}
     GIT_SHALLOW TRUE
     GIT_PROGRESS TRUE
 )
-set(BUILD_TESTING OFF)
+#set(BUILD_TESTING OFF)
+set(EIGEN_BUILD_EXAMPLES OFF)
 set(EIGEN_BUILD_TESTING OFF)
 set(EIGEN_MPL2_ONLY ON)
 set(EIGEN_BUILD_PKGCONFIG OFF)
 set(EIGEN_BUILD_DOC OFF)
 FetchContent_MakeAvailable(Eigen)
 
-# GMSH
-#FetchContent_Declare(
-#    gmsh
-#    GIT_REPOSITORY https://gitlab.onelab.info/gmsh/gmsh.git
-#    GIT_TAG master
+# AMREXs ----------------------------------------------
+set(AMREX_VERSION 24.12)
+FetchContent_Declare(
+    AMReX
+    GIT_REPOSITORY https://github.com/AMReX-Codes/amrex.git
+    GIT_TAG ${AMREX_VERSION}
 #    GIT_SHALLOW TRUE
 #    GIT_PROGRESS TRUE
-#)
-#set(DEFAULT OFF)
-#set(ENABLE_POST ON)
-#set(ENABLE_PARSERS ON)
-#set(BUILD_LIB ON)
-#FetchContent_MakeAvailable(gmsh)
+)
+set(AMReX_MPI OFF)
+FetchContent_MakeAvailable(AMReX)
+

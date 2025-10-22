@@ -5,6 +5,7 @@
 */
 #include <iostream>
 #include <Eigen/Dense>
+#include <AMReX.H>
 #include "src/simple_lib.h"
 
 /*! \brief The main program */
@@ -12,9 +13,12 @@ int main(int argc, char* argv[]){
 
     int a = 5;
     int b = 2;
+    amrex::Initialize(argc, argv);
 
     // using self written static lib
     int res = add(a, b);
+    // testing openMP
+    res = omp_test();
 
     // using fetched external lib
     Eigen::MatrixXd mat(2,2);

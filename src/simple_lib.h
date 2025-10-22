@@ -14,5 +14,6 @@
 * \return sum of both integers
 */
 int add(int a, int b);
+int omp_test(void);
 
 #endif

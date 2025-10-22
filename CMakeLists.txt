@@ -2,7 +2,7 @@
 # https://cmake.org/cmake/help/latest/guide/tutorial/Getting%20Started%20with%20CMake.html
 
 # standard preamble -----------------------------------------------
-cmake_minimum_required(VERSION 3.15)
+cmake_minimum_required(VERSION 3.11)
 
 project(
     Manosim
@@ -41,6 +41,8 @@ target_link_libraries(Main
         Lib
         # external
         Eigen3::Eigen
+        AMReX::amrex_3d
+        #OpenMP::OpenMP_CXX
         #gmsh::api::gmsh.h
 )
 #target_include_directories(main PUBLIC "${PROJECT_BINARY_DIR}")
