@@ -9,6 +9,12 @@ It uses `Cmake`in combination with the `gcc` compiler. Clone the repository with
 git clone ...
 ```
 
+## Doxgen documentation
+
+When you have access to this repository, you should also be able to access the automatically build and deployed `Doxygen` documentation of this project under:
+
+https://algl.pages.mpcdf.de/cpp-snippets/
+
 ## Prerequisits
 
 This project uses the open source `g++` compiler at the default system location '/usr/bin/g++'. Check if your systems has `g++` installed in this location by executing:
