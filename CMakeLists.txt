@@ -12,6 +12,7 @@ project(
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX "/usr/bin/g++")
 
 # tests -----------------------------------------------------------
 #include(FetchContent)
@@ -22,10 +23,10 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 #FetchContent_MakeAvailable(googletest)
 # -----------------------------------------------------------------
 
-# including external libraries ---------------------------------------
+# fetch and build external libraries ------------------------------
 add_subdirectory(include)
 
-# adding sourcefiles as static library ----------------------------
+# adding sourcefiles as static library 'Source' -------------------
 add_subdirectory(src)
 
 # adding executables ----------------------------------------------
@@ -38,12 +39,10 @@ target_sources(Main
 # linking with libraries ------------------------------------------
 target_link_libraries(Main
     PRIVATE
-        Lib
-        # external
+        Source
         Eigen3::Eigen
         AMReX::amrex_3d
         #OpenMP::OpenMP_CXX
-        #gmsh::api::gmsh.h
 )
-#target_include_directories(main PUBLIC "${PROJECT_BINARY_DIR}")
+#target_include_directories(Main PUBLIC "${PROJECT_BINARY_DIR}")
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)

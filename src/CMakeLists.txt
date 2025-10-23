@@ -4,8 +4,8 @@
 file(GLOB HeaderFiles CONFIGURE_DEPENDS "*.h" "*.hpp")
 file(GLOB SourceFiles CONFIGURE_DEPENDS "*.cpp")
 
-# Add them to a static library
-add_library(Lib
+# Add them to a source library
+add_library(Source
     STATIC
     ${HeaderFiles}
     ${SourceFiles}
