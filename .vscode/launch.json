@@ -8,19 +8,10 @@
             "type": "lldb",
             "request": "launch",
             "name": "Debug main args",
-            "program": "${workspaceFolder}/build/main",
-            "args": ["5"],
+            "program": "${workspaceFolder}/build/Manosim",
+            "args": ["${workspaceFolder}/settings.toml"],
             "cwd": "${workspaceFolder}",
             "preLaunchTask": "build-debug"
-        },
-        {
-            "type": "lldb",
-            "request": "launch",
-            "name": "Debug main",
-            "program": "${workspaceFolder}/build/main",
-            "cwd": "${workspaceFolder}",
-            "preLaunchTask": "make-data",
-
         }
         //{
         //    "type": "lldb",

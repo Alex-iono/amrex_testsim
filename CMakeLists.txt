@@ -27,22 +27,18 @@ set(CMAKE_CXX "/usr/bin/g++")
 add_subdirectory(include)
 
 # adding sourcefiles as static library 'Source' -------------------
-add_subdirectory(src)
+#add_subdirectory(src)
 
+file(GLOB_RECURSE Sources src/*.cpp src/*.h src/*.hpp)
 # adding executables ----------------------------------------------
-add_executable(Main)
-target_sources(Main
-    PRIVATE
-        main.cpp
-)
+add_executable(${PROJECT_NAME} ${Sources})
 
 # linking with libraries ------------------------------------------
-target_link_libraries(Main
-    PRIVATE
-        Source
+target_link_libraries(${PROJECT_NAME}
+    PUBLIC
         Eigen3::Eigen
-        AMReX::amrex_3d
-        #OpenMP::OpenMP_CXX
+        tomlplusplus::tomlplusplus
+        #AMReX::amrex_3d
 )
 #target_include_directories(Main PUBLIC "${PROJECT_BINARY_DIR}")
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)

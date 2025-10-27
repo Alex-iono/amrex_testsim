@@ -1,0 +1,11 @@
+output =            "output" # subfolder structure for output
+
+[project]
+mesh.name =         "TEST"
+solution.name =     "Solution1"
+
+[geometry]
+name =              "simple mano"
+
+[filament]
+radius =            1e-2
