@@ -1,20 +1,31 @@
+#pragma once
+
+#include <filesystem>
+#include <string>
 #include <toml++/toml.hpp>
 
 /**
- * @brief Class for Input and Ouput handling
+ * @brief 
  * 
+ * @param m_output_dir Output directory based on toml input
  */
-class Interface{
+class IOInterface{
 private:
-    std::filesystem::path output_dir;
+    std::filesystem::path m_output_dir;
+
 public:
-    toml::table input;
+    toml::table m_input;
 
     /**
-     * @brief Construct a new Settings object and load the TOML file.
-     * @param path Path to the TOML configuration file.
+     * @brief Construct a new Interface and load the TOML configuration file.
+     * 
+     * Expects the first command-line argument (argv[1]) to be the path
+     * to the TOML configuration file.
+     * 
+     * @param argc Number of command-line arguments.
+     * @param argv Command-line argument array.
      */
-    explicit Interface(const std::filesystem::path& path);
+    explicit IOInterface(int argc, char* argv[]);
 
     /**
      * @brief Checks if a key exists in the configuration.
@@ -22,14 +33,5 @@ public:
      * @return true if the key exists, false otherwise.
      */
     bool has(const std::string& key) const;
-
-    /**
-     * @brief Gets a value from the TOML configuration.
-     * @tparam T The expected type (int, double, bool, std::string, etc.)
-     * @param key A dotted key path (e.g., "database.port").
-     * @return std::optional<T> containing the value if found and convertible.
-     */
-    template<typename T>
-    std::optional<T> get(const std::string& key) const;
 
 };

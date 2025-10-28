@@ -4,7 +4,7 @@
         {
             "label": "build-debug",
             "type": "shell",
-            "command": "cd build && cmake -DCMAKE_BUILD_TYPE=Debug .. && make",
+            "command": "cmake --build build -DCMAKE_BUILD_TYPE=Debug",
             "windows": {
                 "command": "cmake -S . -B build && cmake --build build"
             }

@@ -1,11 +1,8 @@
 # Extends top level CMakeLists
-
-file(GLOB HeaderFiles CONFIGURE_DEPENDS "*.h" "*.hpp")
-
 # Fetch external sources -----------------------------------
 include(FetchContent)
 
-# Eigen https://eigen.tuxfamily.org/index.php?title=Main_Page
+# Eigen ####################################################
 set(EIGEN_VERSION 5.0.0)
 FetchContent_Declare(
     Eigen
@@ -21,6 +18,16 @@ set(EIGEN_MPL2_ONLY ON)
 set(EIGEN_BUILD_PKGCONFIG OFF)
 set(EIGEN_BUILD_DOC OFF)
 FetchContent_MakeAvailable(Eigen)
+
+# TOML #####################################################
+set(TOML_VERSION v3.4.0)
+include(FetchContent)
+FetchContent_Declare(
+    tomlplusplus
+    GIT_REPOSITORY https://github.com/marzer/tomlplusplus.git
+    GIT_TAG ${TOML_VERSION}
+)
+FetchContent_MakeAvailable(tomlplusplus)
 
 # AMREXs ----------------------------------------------
 #set(AMREX_VERSION 25.10)
@@ -39,10 +46,3 @@ FetchContent_MakeAvailable(Eigen)
 #set(AMReX_BUILD_SHARED_LIBS ON)
 #FetchContent_MakeAvailable(AMReX)
 
-include(FetchContent)
-FetchContent_Declare(
-    tomlplusplus
-    GIT_REPOSITORY https://github.com/marzer/tomlplusplus.git
-    GIT_TAG v3.4.0
-)
-FetchContent_MakeAvailable(tomlplusplus)
