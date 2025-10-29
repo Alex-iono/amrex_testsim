@@ -1,0 +1,52 @@
+Host Name: hz-ld-prod-016
+=== If no file names and line numbers are shown below, one can run
+            addr2line -Cpfie my_exefile my_line_address
+    to convert `my_line_address` (e.g., 0x4a6b) into file name and line number.
+    Or one can use amrex/Tools/Backtrace/parse_bt.py.
+
+=== Please note that the line number reported by addr2line may not be accurate.
+    One can use
+            readelf -wl my_exefile | grep my_line_address'
+    to find out the offset for that line.
+
+ 0: build/Manosim(+0x1aa5c6) [0x6217f3c315c6]
+    amrex::BLBackTrace::print_backtrace_info(_IO_FILE*) at /shares/departments/AUG/users/algl/Cpp/cpp-snippets/build/_deps/amrex-src/Src/Base/AMReX_BLBackTrace.cpp:205
+
+ 1: build/Manosim(+0x1a9f9a) [0x6217f3c30f9a]
+    amrex::BLBackTrace::handler(int) at /shares/departments/AUG/users/algl/Cpp/cpp-snippets/build/_deps/amrex-src/Src/Base/AMReX_BLBackTrace.cpp:103
+
+ 2: build/Manosim(+0x1555eb) [0x6217f3bdc5eb]
+    amrex::ParallelDescriptor::Abort(int, bool) at /shares/departments/AUG/users/algl/Cpp/cpp-snippets/build/_deps/amrex-src/Src/Base/AMReX_ParallelDescriptor.cpp:225
+
+ 3: build/Manosim(+0xb0c57) [0x6217f3b37c57]
+    amrex::Error_host(char const*, char const*) at /shares/departments/AUG/users/algl/Cpp/cpp-snippets/build/_deps/amrex-src/Src/Base/AMReX.cpp:261
+
+ 4: build/Manosim(+0xb0b80) [0x6217f3b37b80]
+    amrex::Abort(char const*) at /shares/departments/AUG/users/algl/Cpp/cpp-snippets/build/_deps/amrex-src/Src/Base/AMReX.H:184
+ (inlined by) amrex::Abort(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) at /shares/departments/AUG/users/algl/Cpp/cpp-snippets/build/_deps/amrex-src/Src/Base/AMReX.cpp:232
+
+ 5: build/Manosim(+0xbaaf5) [0x6217f3b41af5]
+    amrex::(anonymous namespace)::bldTable(char const*&, std::unordered_map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, amrex::ParmParse::PP_entry, std::hash<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::equal_to<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, amrex::ParmParse::PP_entry> > >&) at /shares/departments/AUG/users/algl/Cpp/cpp-snippets/build/_deps/amrex-src/Src/Base/AMReX_ParmParse.cpp:636
+
+ 6: build/Manosim(+0xba21b) [0x6217f3b4121b]
+    amrex::(anonymous namespace)::read_file(char const*, std::unordered_map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, amrex::ParmParse::PP_entry, std::hash<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::equal_to<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, amrex::ParmParse::PP_entry> > >&) at /shares/departments/AUG/users/algl/Cpp/cpp-snippets/build/_deps/amrex-src/Src/Base/AMReX_ParmParse.cpp:543
+
+ 7: build/Manosim(+0xbae10) [0x6217f3b41e10]
+    amrex::(anonymous namespace)::ppinit(int, char**, char const*, std::unordered_map<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, amrex::ParmParse::PP_entry, std::hash<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::equal_to<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, amrex::ParmParse::PP_entry> > >&) at /shares/departments/AUG/users/algl/Cpp/cpp-snippets/build/_deps/amrex-src/Src/Base/AMReX_ParmParse.cpp:938
+
+ 8: build/Manosim(+0xbba6e) [0x6217f3b42a6e]
+    amrex::ParmParse::Initialize(int, char**, char const*) at /shares/departments/AUG/users/algl/Cpp/cpp-snippets/build/_deps/amrex-src/Src/Base/AMReX_ParmParse.cpp:1153
+
+ 9: build/Manosim(+0xb1609) [0x6217f3b38609]
+    amrex::Initialize(int&, char**&, bool, ompi_communicator_t*, std::function<void ()> const&, std::ostream&, std::ostream&, void (*)(char const*)) at /shares/departments/AUG/users/algl/Cpp/cpp-snippets/build/_deps/amrex-src/Src/Base/AMReX.cpp:476
+
+10: build/Manosim(+0x53ab7) [0x6217f3adaab7]
+    main at /shares/departments/AUG/users/algl/Cpp/cpp-snippets/src/main.cpp:24
+
+11: /lib/x86_64-linux-gnu/libc.so.6(+0x29d90) [0x7be40ec29d90]
+
+12: /lib/x86_64-linux-gnu/libc.so.6(__libc_start_main+0x80) [0x7be40ec29e40]
+
+13: build/Manosim(+0x266f5) [0x6217f3aad6f5]
+    ?? ??:0
+

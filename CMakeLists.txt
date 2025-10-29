@@ -38,18 +38,16 @@ endif()
 add_subdirectory(include)
 
 # adding sourcefiles as static library 'Source' -------------------
-#add_subdirectory(src)
-
 file(GLOB_RECURSE Sources src/*.cpp src/*.h src/*.hpp)
 # adding executables ----------------------------------------------
 add_executable(${PROJECT_NAME} ${Sources})
 
 # linking with libraries ------------------------------------------
 target_link_libraries(${PROJECT_NAME}
-    PUBLIC
+    PRIVATE
         Eigen3::Eigen
         tomlplusplus::tomlplusplus
-        #AMReX::amrex_3d
+        AMReX::amrex_3d
 )
-#target_include_directories(Main PUBLIC "${PROJECT_BINARY_DIR}")
+
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)

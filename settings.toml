@@ -6,6 +6,8 @@ solution.name =     "Solution1"
 
 [geometry]
 name =              "simple mano"
-
-[filament]
+[geometry.domain]
+width =             1e-2
+[geometry.filament]
 radius =            1e-2
+length =            1e-1

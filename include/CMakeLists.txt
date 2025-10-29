@@ -29,20 +29,20 @@ FetchContent_Declare(
 )
 FetchContent_MakeAvailable(tomlplusplus)
 
-# AMREXs ----------------------------------------------
-#set(AMREX_VERSION 25.10)
-#FetchContent_Declare(
-#    AMReX
-#    GIT_REPOSITORY https://github.com/AMReX-Codes/amrex.git
-#    GIT_TAG ${AMREX_VERSION}
-    #GIT_SHALLOW TRUE
-    #GIT_PROGRESS TRUE
-#)
-#set(AMReX_SPACEDIM 3)
-#set(AMReX_MPI OFF)
+# AMREXs #####################################################
+set(AMREX_VERSION 25.10)
+FetchContent_Declare(
+    AMReX
+    GIT_REPOSITORY https://github.com/AMReX-Codes/amrex.git
+    GIT_TAG ${AMREX_VERSION}
+    GIT_SHALLOW TRUE
+    GIT_PROGRESS TRUE
+)
+set(AMReX_SPACEDIM 3)
+set(AMReX_MPI ON)
 #set(BUILD_TESTING OFF)
 #set(AMReX_PARTICLES OFF)
-#set(AMReX_EB ON)
-#set(AMReX_BUILD_SHARED_LIBS ON)
-#FetchContent_MakeAvailable(AMReX)
-
+#set(AMReX_LINEAR_SOLVERS_INCFLO OFF)
+set(AMReX_EB ON)
+set(AMReX_PLOTFILE_TOOLS ON)
+FetchContent_MakeAvailable(AMReX)
