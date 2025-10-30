@@ -11,7 +11,7 @@ git clone ...
 
 ## Prerequisits
 
-This project uses the open source `g++` compiler at the default system location '/usr/bin/g++'. Check if your systems has `g++` installed in this location by executing:
+This project is tested with the `g++` compiler at the default system location '/usr/bin/g++'. Check if your systems has `g++` installed in this location by executing:
 
 ```
 which g++
@@ -23,7 +23,7 @@ Further check that you have `cmake` installed on your machine:
 cmake --version
 ```
 
-Ther required cmake version, as of now, is 3.15 or higher (should be pre-installed on IPP horizon machines).
+Ther required cmake version, as of now, is 3.15 or higher (should be pre-installed on IPP horizon machines). Youre machine should also have the `openMPI` library installed.
 
 ### Installation under Mac
 
@@ -32,6 +32,7 @@ If you are using a Mac those dependencies can be conveniently installed with the
 ```
 brew install g++
 brew install cmake
+brew install open-mpi
 ```
 
 ## Compiling the project using CMake

@@ -2,3 +2,6 @@ build/*
 docs/html
 docs/latex
 .cache
+# amrex stuff
+Backtrace*
+plt*

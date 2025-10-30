@@ -28,10 +28,25 @@ public:
     explicit IOInterface(int argc, char* argv[]);
 
     /**
-     * @brief Checks if a key exists in the configuration.
-     * @param key A dotted key path.
-     * @return true if the key exists, false otherwise.
+     * @brief Retrieves a configuration value associated with a given key and converts it to the specified type.
+     *
+     * This function looks up the provided key in the configuration table `m_input`. 
+     * If the key exists, it returns the corresponding value cast to the requested type `T`. 
+     * If the key is not found, it throws a `std::runtime_error`.
+     *
+     * @tparam T The expected type of the value to retrieve.
+     * @param key The key identifying the configuration entry.
+     * @return The value associated with the given key, converted to type `T`.
+     *
+     * @throws std::runtime_error If the key does not exist in the configuration.
      */
-    bool has(const std::string& key) const;
+    template<typename  T>
+    T safe_get(const std::string path){
+        if (m_input.at_path(path).is<T>()) {
+            return m_input.at_path(path).ref<T>();
+        } else {
+            throw std::runtime_error("Config: undefined key '" + path + "'");
+        }
+    }; 
 
 };

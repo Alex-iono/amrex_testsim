@@ -40,6 +40,7 @@ FetchContent_Declare(
 )
 set(AMReX_SPACEDIM 3)
 set(AMReX_MPI ON)
+set(AMReX_OMP OFF)
 #set(BUILD_TESTING OFF)
 #set(AMReX_PARTICLES OFF)
 #set(AMReX_LINEAR_SOLVERS_INCFLO OFF)

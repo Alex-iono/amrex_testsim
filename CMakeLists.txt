@@ -14,14 +14,10 @@ set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 # enable cross compile
-if(CMAKE_HOST_UNIX)
-    message(STATUS "Compiling with g++ on Linux")
-    set(CMAKE_CXX_COMPILER "/usr/bin/g++")
-endif()
-if(CMAKE_HOST_APPLE)
-    message(STATUS "Compiling with clang on Mac")
-    set(CMAKE_CXX_COMPILER "/usr/bin/clang")
-endif()
+#if(CMAKE_HOST_UNIX)
+#    message(STATUS "Compiling with g++ on Linux")
+#set(CMAKE_CXX_COMPILER "/usr/bin/clang")
+#endif()
 
 #set(CMAKE_CXX_COMPILER g++)
 
@@ -47,7 +43,7 @@ target_link_libraries(${PROJECT_NAME}
     PRIVATE
         Eigen3::Eigen
         tomlplusplus::tomlplusplus
-        AMReX::amrex_3d
+        AMReX::amrex
 )
 
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)

@@ -1,13 +1,15 @@
 output =            "output" # subfolder structure for output
 
-[project]
-mesh.name =         "TEST"
-solution.name =     "Solution1"
-
 [geometry]
-name =              "simple mano"
-[geometry.domain]
-width =             1e-2
-[geometry.filament]
-radius =            1e-2
-length =            1e-1
+name =              "simple manometer"
+    [geometry.domain]   # 2x2x2cm cube
+    x_dim =             2e-2
+    y_dim =             2e-2
+    z_dim =             2e-2
+    [geometry.emitter_cylinder]
+    length =            1.5e-2
+    radius =            0.1e-2
+
+[mesh]
+n_cells =           128
+max_grid_size =     32
