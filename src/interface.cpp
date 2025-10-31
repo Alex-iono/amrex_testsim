@@ -1,7 +1,4 @@
-#include <filesystem>
-#include <string>
 #include <stdexcept>
-#include <toml++/toml.hpp>
 #include <iostream>
 
 #include "interface.hpp"
@@ -36,4 +33,6 @@ IOInterface::IOInterface(int argc, char* argv[])
     } else {
         throw std::runtime_error("Usage: <program> <config.toml>");
     }
+    m_argc = argc;
+    m_argv = argv;
 };

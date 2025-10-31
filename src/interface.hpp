@@ -2,6 +2,7 @@
 
 #include <filesystem>
 #include <string>
+
 #include <toml++/toml.hpp>
 
 /**
@@ -15,6 +16,8 @@ private:
 
 public:
     toml::table m_input;
+    int m_argc;
+    char** m_argv;
 
     /**
      * @brief Construct a new Interface and load the TOML configuration file.
@@ -41,7 +44,7 @@ public:
      * @throws std::runtime_error If the key does not exist in the configuration.
      */
     template<typename  T>
-    T safe_get(const std::string path){
+    T safe_get(const std::string path) const{
         if (m_input.at_path(path).is<T>()) {
             return m_input.at_path(path).ref<T>();
         } else {

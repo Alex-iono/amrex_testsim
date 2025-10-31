@@ -4,4 +4,4 @@ docs/latex
 .cache
 # amrex stuff
 Backtrace*
-plt*
+*plt
