@@ -11,10 +11,10 @@ name =              "simple_mano"
     radius =        0.1e-2
 
 [mesh]
-n_cells =           128
+n_cells =           64
 max_grid_size =     32
 
 [solver]
 verbose =           true
 rel_tol =           1e-5
-max_iter =          200
+max_iter =          80
