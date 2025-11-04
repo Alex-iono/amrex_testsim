@@ -16,5 +16,11 @@ max_grid_size =     32
 
 [solver]
 verbose =           true
-rel_tol =           1e-5
-max_iter =          80
+rel_tol =           1e-8
+max_iter =          150
+    [solver.initial]
+    sphere1_phi =       50
+    sphere1_q =         1e2
+    sphere2_phi =       100
+    sphere2_q =         1e4
+    

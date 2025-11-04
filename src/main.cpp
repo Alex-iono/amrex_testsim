@@ -13,7 +13,6 @@ int main (int argc, char* argv[])
     // Loading toml settings
     const IOInterface interface = IOInterface(argc, argv);
 
-    const IOInterface& test_ptr = interface;
     // Create domain
     Mesh mesh = Mesh(interface);
     mesh.generate();
