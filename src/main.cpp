@@ -1,7 +1,8 @@
 #include <iostream>
 
+#include "AMReX.H"
 #include "interface.hpp"
-#include "mesh.hpp"
+#include "poisson.hpp"
 
 int main (int argc, char* argv[])
 {
@@ -13,9 +14,17 @@ int main (int argc, char* argv[])
     // Loading toml settings
     const IOInterface interface = IOInterface(argc, argv);
 
-    // Create domain
-    Mesh mesh = Mesh(interface);
-    mesh.generate();
+    // Create domain and solve with amrex
+    int amrex_argc = 1;
+    amrex::Initialize(amrex_argc, argv);
+    {
+        AmrexPoisson poisson = AmrexPoisson(interface);
+
+        poisson.generate();
+        poisson.solve();
+        poisson.postprocess();
+    }
+    amrex::Finalize();
 
     return 0;
 }

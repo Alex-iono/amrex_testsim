@@ -7,36 +7,30 @@
 #include "interface.hpp"
 
 
-class Mesh{
+class AmrexPoisson{
 public:
     const IOInterface& m_interface_ptr;
 
-    explicit Mesh(const IOInterface& interface_ptr);
+    explicit AmrexPoisson(const IOInterface& interface_ptr);
 
     void generate ();
 
     void solve ();
 
-private:
+    void postprocess ();
 
-    // input - mesh
-    double m_domain_x;
-    double m_domain_y;
-    double m_domain_z;
-    int m_max_grid_size;
-    int m_cells;
-    // input -solver
-    amrex::Real m_rel_tol;
-    int m_max_iter;
+private:
 
     // Solver objects
     amrex::BoxArray m_grids;
     amrex::Geometry m_geometry;
     amrex::DistributionMapping m_dmap;
+    //amrex::EBFArrayBoxFactory factory;
     // Poisson objects
     amrex::MultiFab m_q;
     amrex::MultiFab m_phi;
     amrex::MultiFab m_sigma;
+    amrex::MultiFab m_plotfile;
 
 
 

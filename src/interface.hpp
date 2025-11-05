@@ -48,7 +48,7 @@ public:
         if (m_input.at_path(path).is<T>()) {
             return m_input.at_path(path).ref<T>();
         } else {
-            throw std::runtime_error("Config: undefined key '" + path + "'");
+            throw std::runtime_error("Config: undefined key '" + path + "' or missmatching data type");
         }
     }; 
 
