@@ -3,25 +3,24 @@
 include(FetchContent)
 
 # Eigen ####################################################
-set(EIGEN_VERSION 5.0.0)
-FetchContent_Declare(
-    Eigen
-    GIT_REPOSITORY https://gitlab.com/libeigen/eigen
-    GIT_TAG ${EIGEN_VERSION}
-    GIT_SHALLOW TRUE
-    GIT_PROGRESS TRUE
-)
+#set(EIGEN_VERSION 5.0.0)
+#FetchContent_Declare(
+#    Eigen
+#    GIT_REPOSITORY https://gitlab.com/libeigen/eigen
+#    GIT_TAG ${EIGEN_VERSION}
+#    GIT_SHALLOW TRUE
+#    GIT_PROGRESS TRUE
+#)
 #set(BUILD_TESTING OFF)
-set(EIGEN_BUILD_EXAMPLES OFF)
-set(EIGEN_BUILD_TESTING OFF)
-set(EIGEN_MPL2_ONLY ON)
-set(EIGEN_BUILD_PKGCONFIG OFF)
-set(EIGEN_BUILD_DOC OFF)
-FetchContent_MakeAvailable(Eigen)
+#set(EIGEN_BUILD_EXAMPLES OFF)
+#set(EIGEN_BUILD_TESTING OFF)
+#set(EIGEN_MPL2_ONLY ON)
+#set(EIGEN_BUILD_PKGCONFIG OFF)
+#set(EIGEN_BUILD_DOC OFF)
+#FetchContent_MakeAvailable(Eigen)
 
 # TOML #####################################################
 set(TOML_VERSION v3.4.0)
-include(FetchContent)
 FetchContent_Declare(
     tomlplusplus
     GIT_REPOSITORY https://github.com/marzer/tomlplusplus.git
@@ -41,7 +40,7 @@ FetchContent_Declare(
 set(AMReX_SPACEDIM 3)
 set(AMReX_MPI ON)
 set(AMReX_OMP OFF)
-#set(BUILD_TESTING OFF)
+set(BUILD_TESTING OFF)
 #set(AMReX_PARTICLES OFF)
 #set(AMReX_LINEAR_SOLVERS_INCFLO OFF)
 set(AMReX_EB ON)

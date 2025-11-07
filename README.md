@@ -2,16 +2,13 @@
 [<img src="./docs/pictures/C++_logo.png" width="200"/>](./docs/pictures/C++_logo.png)
 # Repo for code snippets
 
-This repository contains my attempt of an example setup for a cross-platform compilable c++ project.
-It uses `Cmake`in combination with the `gcc` compiler. Clone the repository with:
+This repository contains my attempt of an example setup for a cross-platform scientific c++ project.
+It uses `Cmake` for cross platfrom copatibility on Linux and Mac.
 
-```
-git clone ...
-```
 
 ## Prerequisits
 
-This project is tested with the `g++` compiler at the default system location '/usr/bin/g++'. Check if your systems has `g++` installed in this location by executing:
+This project is tested with the `g++` compiler on Linux at the default system location '/usr/bin/g++'. Check if your systems has `g++` installed in this location by executing:
 
 ```
 which g++
@@ -23,11 +20,11 @@ Further check that you have `cmake` installed on your machine:
 cmake --version
 ```
 
-Ther required cmake version, as of now, is 3.15 or higher (should be pre-installed on IPP horizon machines). Youre machine should also have the `openMPI` library installed.
+Ther required cmake version, as of now, is 3.15 or higher (should be pre-installed on horizon machines).
 
-### Installation under Mac
+### Setup on Mac
 
-If you are using a Mac those dependencies can be conveniently installed with the `homebrew` package manager:
+If you want to build the project on Mac those dependencies can be installed with the `homebrew` package manager:
 
 ```
 brew install g++
@@ -64,19 +61,20 @@ Which should result in the generation of a `latex` and `html` version of the doc
 
 ## Development setup in VS Codium
 
-This repo comes with a dedicated `.vscode` folder that should enable an out of the box development automization using VS Codium with the following extensions:
+This repo should enable a out of the box development automization using VSCodium with the following extensions:
 
 [<img src="./docs/pictures/codium_extensions.png" width="200"/>](./docs/pictures/codium_extensions.png)
 
-When installing those extensions on the horizon machine you will most likely encounter a weird behaviour of `clangd`, marking stdlib headers as unknown:
+When installing those extensions on the horizon linux machine you will most likely encounter a weird behaviour of `clangd`, marking stdlib headers as mssing:
 
 [<img src="./docs/pictures/clangd_bug.png" width="400"/>](./docs/pictures/clangd_bug.png)
 
-This error results from the weird standard installation path of clangd under VScodium somewhere on your system, where it cannot detect any library files. It can be resolved by updating the installation path settings of `clangd` in the extensions menu or simply copy and pasting this:
+This error results from the installation path of the clangd extension under VScodium somewhere on your system, where it cannot detect any library files. It can be resolved by providing the system compiler path as query driver for `clangd`:
 
 ```
-    "clangd.path": "/usr/bin/clangd",
-    "cmake.options.statusBarVisibility": "visible"
+    "clangd.arguments": [
+        "--query-driver=/usr/bin/g++"
+    ],
 ```
 
 In your codium `settings.json`, which you can access easily by pressing CTRL+SHIFT+P and entering "settings" in the search bar.

@@ -5,3 +5,5 @@ docs/latex
 # amrex stuff
 Backtrace*
 *plt
+.github
+.vscode

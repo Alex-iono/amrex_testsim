@@ -8,39 +8,40 @@
 #include <AMReX_PlotFileUtil.H>
 #include <AMReX_MultiFabUtil.H>
 #include <AMReX_MLMG.H>
-#include "AMReX_EBFabFactory.H"
-#include "AMReX_EBSupport.H"
-#include "AMReX_MLEBNodeFDLaplacian.H"
-#include "AMReX_MultiFab.H"
-#include "AMReX_REAL.H"
-#include "AMReX_Vector.H"
+#include <AMReX_EBFabFactory.H>
+#include <AMReX_EBSupport.H>
+#include <AMReX_MLEBNodeFDLaplacian.H>
+#include <AMReX_MultiFab.H>
+#include <AMReX_REAL.H>
+#include <AMReX_Vector.H>
+#include <AMReX_iMultiFab.H>
 
-#include "interface.hpp"
-#include "poisson.hpp"
-
-#include <cstdint>
 #include <iostream>
 #include <string>
 
+//#include "interface.hpp"
+#include "poisson.hpp"
+
 using namespace amrex;
 
-AmrexPoisson::AmrexPoisson(const IOInterface& interface_ptr) : m_interface_ptr(interface_ptr){};
+//AmrexPoisson::AmrexPoisson(const IOInterface& interface_ptr) : m_interface_ptr(interface_ptr){};
+AmrexPoisson::AmrexPoisson(){};
 
 void AmrexPoisson::generate(void){
 
-    int n_cell = static_cast<int>(m_interface_ptr.safe_get<int64_t>("mesh.n_cells"));
-    int max_grid_size = static_cast<int>(m_interface_ptr.safe_get<int64_t>("mesh.max_grid_size"));
-    //Real sphere1_q = m_interface_ptr.safe_get<Real>("solver.initial.sphere1_q");
-    //Real sphere1_phi = m_interface_ptr.safe_get<Real>("solver.initial.sphere1_phi");
-    //Real sphere2_q = m_interface_ptr.safe_get<Real>("solver.initial.sphere2_q");
-    //Real sphere2_phi = m_interface_ptr.safe_get<Real>("solver.initial.sphere2_phi");
+    int n_cell = 64; //static_cast<int>(m_interface_ptr.safe_get<int64_t>("mesh.n_cells"));
+    int max_grid_size = 32; // static_cast<int>(m_interface_ptr.safe_get<int64_t>("mesh.max_grid_size"));
+    Real sphere1_q =  1.0; //static_cast<float>(m_interface_ptr.safe_get<Real>("solver.initial.sphere1_q"));
+    Real sphere1_phi = 1.0; //static_cast<float>(m_interface_ptr.safe_get<Real>("solver.initial.sphere1_phi"));
+    Real sphere2_q = -1.0; //static_cast<float>(m_interface_ptr.safe_get<Real>("solver.initial.sphere2_q"));
+    Real sphere2_phi = -1.0; //static_cast<float>(m_interface_ptr.safe_get<Real>("solver.initial.sphere2_phi"));
 
     //int max_iter = m_interface_ptr.safe_get<int64_t>("solver.max_iter");
-    std::string plotfile_name = m_interface_ptr.safe_get<std::string>("geometry.name") + "_plt";
+    //std::string plotfile_name = m_interface_ptr.safe_get<std::string>("geometry.name") + "_plt";
 
-    double domain_x = m_interface_ptr.safe_get<double>("geometry.domain.x_dim");
-    double domain_y = m_interface_ptr.safe_get<double>("geometry.domain.y_dim");
-    double domain_z = m_interface_ptr.safe_get<double>("geometry.domain.z_dim");
+    double domain_x = 1e-2; //m_interface_ptr.safe_get<double>("geometry.domain.x_dim");
+    double domain_y = 1e-2; //m_interface_ptr.safe_get<double>("geometry.domain.y_dim");
+    double domain_z = 1e-2; //m_interface_ptr.safe_get<double>("geometry.domain.z_dim");
 
     {
 
@@ -72,46 +73,52 @@ void AmrexPoisson::generate(void){
         const BoxArray& nba = amrex::convert(m_grids,IntVect::TheNodeVector());
         m_q.define(nba, m_dmap, 1, 1, MFInfo(), factory);
         m_phi.define(nba, m_dmap, 1, 1, MFInfo(), factory);
+        m_mask.define(nba, m_dmap, 1, 1);
+        m_mask.BuildMask(m_geometry.Domain(), m_geometry.periodicity(), 10, 11, 12, 1);
         // Cell center based quantities
         m_sigma.define(m_grids, m_dmap, 1, 1, MFInfo(), factory);
         m_plotfile.define(m_grids, m_dmap, 3, 1, MFInfo(), factory);
 
         // set initial simga distribution
         GpuArray<Real,3> dx = m_geometry.CellSizeArray();
-        for(amrex::MFIter mfi(m_sigma); mfi.isValid(); ++mfi){
+        for(MFIter mfi(m_sigma); mfi.isValid(); ++mfi){
 
-            const amrex::Box& v_bx = mfi.validbox();
-            const amrex::Array4<amrex::Real>& mf_array_sigma = m_sigma.array(mfi);
+            const Box& v_bx = mfi.validbox();
+            const Array4<Real>& mf_array_sigma = m_sigma.array(mfi);
             // assign cell centered sigmas
-            amrex::ParallelFor(v_bx, [=] AMREX_GPU_DEVICE(int i, int j, int k){
+            ParallelFor(v_bx, [=] AMREX_GPU_DEVICE(int i, int j, int k){
                 
                 const RealArray center_pos({(i+0.5) * dx[0], (j+0.5) * dx[1], (k+0.5) * dx[2]});
                 // assign cell centered sigma
                 if (sphere1(center_pos)>0){          // in sphere1
-                    mf_array_sigma(i,j,k) = 5.8e7;
+                    mf_array_sigma(i,j,k) = 1e10;
                 } else if (sphere2(center_pos)>0) {  // in sphere2
-                    mf_array_sigma(i,j,k) = 5.8e7;
-                } else {                                // outside spheres
-                    mf_array_sigma(i,j,k) = 1e-10;
+                    mf_array_sigma(i,j,k) = 1e10;
+                } else {                                // outside spheres eps0
+                    mf_array_sigma(i,j,k) = 8.85e-12;
                 }
             });
         }
         // set initial q and phi distributions
-        for(amrex::MFIter mfi(m_q); mfi.isValid(); ++mfi){
+        for(MFIter mfi(m_q); mfi.isValid(); ++mfi){
 
             const Box& t_bx = mfi.tilebox();
-            const amrex::Array4<amrex::Real>& mf_array_q = m_q.array(mfi);
-            const amrex::Array4<amrex::Real>& mf_array_phi = m_phi.array(mfi);
+            const Array4<Real>& mf_array_q = m_q.array(mfi);
+            const Array4<Real>& mf_array_phi = m_phi.array(mfi);
+            const Array4<int>& mf_array_mask = m_mask.array(mfi);
+        
             // assign nodal charges
-            amrex::ParallelFor(t_bx, [=] AMREX_GPU_DEVICE(int i, int j, int k){
+            ParallelFor(t_bx, [=] AMREX_GPU_DEVICE(int i, int j, int k){
                 const RealArray node_pos({i * dx[0], j* dx[1], k* dx[2]});
                 // assign nodal charge
                 if (sphere1(node_pos)>0){             // in sphere1
-                    mf_array_q(i,j,k) = 10.0;       //sphere1_q;
-                    mf_array_phi(i,j,k) = 1.0;      //sphere1_phi;
+                    mf_array_q(i,j,k) = sphere1_q;
+                    mf_array_phi(i,j,k) = sphere1_phi;
+                    mf_array_mask(i,j,k) = 0;
                 } else if (sphere2(node_pos)>0) {     // in sphere2
-                    mf_array_q(i,j,k) = -10.0;      //sphere2_q;
-                    mf_array_phi(i,j,k) = -1.0;     //sphere2_phi;
+                    mf_array_q(i,j,k) = sphere2_q;
+                    mf_array_phi(i,j,k) = sphere2_phi;
+                    mf_array_mask(i,j,k) = 0;
                 } else {                                // outside spheres
                     mf_array_q(i,j,k) = 0.0;
                     mf_array_phi(i,j,k) = 0.0;
@@ -129,8 +136,8 @@ void AmrexPoisson::solve(){
     bool semicoarsening = false;
     int max_coarsening_level = 0;
     int max_semicoarsening_level = 0;
-    int verbose = 1;
-    Real reltol = m_interface_ptr.safe_get<Real>("solver.rel_tol");
+    int verbose = 2;
+    Real reltol = 1e-6; //m_interface_ptr.safe_get<Real>("solver.rel_tol");
     // MLMG
     LPInfo info;
     info.setAgglomeration(agglomeration);
@@ -140,14 +147,14 @@ void AmrexPoisson::solve(){
     info.setMaxSemicoarseningLevel(max_semicoarsening_level);
     
     // define array of LinOpBCType for domain boundary conditions
-    MLEBNodeFDLaplacian linop ({m_geometry}, {m_grids}, {m_dmap}, info);
+    MLNodeLaplacian linop ({m_geometry}, {m_grids}, {m_dmap}, info);
     linop.setDomainBC({AMREX_D_DECL(LinOpBCType::Dirichlet,
                                     LinOpBCType::Dirichlet,
                                     LinOpBCType::Dirichlet)},
                         {AMREX_D_DECL(LinOpBCType::Dirichlet,
                                     LinOpBCType::Dirichlet,
                                     LinOpBCType::Dirichlet)});
-
+    linop.setOversetMask(0, m_mask);
     //for (int ilev = 0; ilev <= max_level; ++ilev) {
     linop.setSigma(0, m_sigma);
     //}
@@ -156,7 +163,7 @@ void AmrexPoisson::solve(){
     mlmg.setMaxIter(100);
     mlmg.setMaxFmgIter(0);
     mlmg.setVerbose(verbose);
-    mlmg.setBottomVerbose(0);
+    mlmg.setBottomVerbose(verbose);
 
     mlmg.solve({&m_phi}, {&m_q}, reltol, 0.0);
 
@@ -164,8 +171,7 @@ void AmrexPoisson::solve(){
 
 void AmrexPoisson::postprocess(){
 
-    // store plotfile variables; q and phi
-    //MultiFab plotfile_mf(m_grids, m_dmap, 3, 1, MFInfo(), factory);
+    // store plotfile variables; sigma, q and phi
     MultiFab::Copy(m_plotfile,m_sigma,0,0,1,1);
     average_node_to_cellcenter(m_plotfile, 1, m_q, 0, 1);
     average_node_to_cellcenter(m_plotfile, 2, m_phi, 0, 1);

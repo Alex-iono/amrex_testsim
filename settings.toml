@@ -1,6 +1,6 @@
 output =            "output" # subfolder structure for output
 
-[geometry]  # floats only
+[geometry]  # float only
 name =              "simple_mano"
     [geometry.domain]   # 2x2x2cm cube
     x_dim =         2e-2
@@ -10,7 +10,7 @@ name =              "simple_mano"
     length =        1.5e-2
     radius =        0.1e-2
 
-[mesh]
+[mesh]  # int only
 n_cells =           64
 max_grid_size =     32
 
@@ -18,8 +18,8 @@ max_grid_size =     32
 verbose =           true
 rel_tol =           1e-8
 max_iter =          150
-    [solver.initial]    #floats
-    sphere1_phi =       10.0
-    sphere1_q =         1.0
-    sphere2_phi =       -10.0
-    sphere2_q =         -1.0
+    [solver.initial]    # float only
+    sphere1_phi =       1.0
+    sphere1_q =         1.0e-5
+    sphere2_phi =       -1.0
+    sphere2_q =         -1.0e-5

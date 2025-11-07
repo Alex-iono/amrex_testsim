@@ -5,13 +5,14 @@
 cmake_minimum_required(VERSION 3.11)
 
 project(
-    Manosim
+    Testsim
     VERSION 1.0
-    DESCRIPTION "A examplary setup for a c++ application." 
+    DESCRIPTION "This is the test for a PIC simultation setup with AMReX." 
     LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CXX_STANDARD 20)
 
 # enable cross compile
 #if(CMAKE_HOST_UNIX)
@@ -41,7 +42,6 @@ add_executable(${PROJECT_NAME} ${Sources})
 # linking with libraries ------------------------------------------
 target_link_libraries(${PROJECT_NAME}
     PRIVATE
-        Eigen3::Eigen
         tomlplusplus::tomlplusplus
         AMReX::amrex
 )
