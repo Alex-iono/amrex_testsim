@@ -1,7 +1,7 @@
 #include <iostream>
 
 #include "AMReX.H"
-#include "interface.hpp"
+//#include "interface.hpp"
 #include "poisson.hpp"
 
 int main (int argc, char* argv[])
